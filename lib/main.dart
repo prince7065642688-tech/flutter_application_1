@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'home_page.dart';
 import 'loginpage.dart';
+import 'utlis/routes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,11 +17,10 @@ class MyApp extends StatelessWidget {
     darkTheme: ThemeData(
       brightness: Brightness.dark
     ),
-    initialRoute: "/login",
       routes: {
         "/" : (context) => LoginPage(),
-        "/home" : (context) => Homepage(),
-        "/login" : (context) => LoginPage(),
+        MyRoutes.homeRoutes : (context) => Homepage(),
+        MyRoutes.loginRoutes : (context) => LoginPage(),
       },
     );
   }
