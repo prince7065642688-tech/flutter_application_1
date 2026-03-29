@@ -1,0 +1,61 @@
+{
+    "Products": [
+        {
+        "id": 1,
+        "name": "Apple mac book",
+        "desc": "Latest Generation",
+        "price": 1899,
+        "color": "red",
+        "imageurl": "assets/images/laptop.webp"
+        },
+        {
+        "id": 2,
+        "name": "Nokia ultra pro max baap of every phone",
+        "desc": "Latest Generation",
+        "price": 1299,
+        "color": "red",
+        "imageurl": "assets/images/iphoneSe.webp"
+        },
+        {
+        "id": 3,
+        "name": "I Phone 11 pro max",
+        "desc": "Latest Generation",
+        "price": 999,
+        "color": "green",
+        "imageurl": "assets/images/redmi.webp"
+        },
+        {
+        "id": 3,
+        "name": "I Phone 11 pro max",
+        "desc": "Latest Generation",
+        "price": 999,
+        "color": "green",
+        "imageurl": "assets/images/redmi.webp"
+        },
+        {
+        "id": 3,
+        "name": "I Phone 11 pro max",
+        "desc": "Latest Generation",
+        "price": 999,
+        "color": "green",
+        "imageurl": "assets/images/redmi.webp"
+        },
+        {
+        "id": 4,
+        "name": "Samsung pro max",
+        "desc": "Best and effective for gamers",
+        "price": 999,
+        "color": "green",
+        "imageurl": "assets/images/iphone12.webp"
+        },
+        {
+        "id": 5,
+        "name": "Samsung pro max",
+        "desc": "Best and effective for gamers",
+        "price": 999,
+        "color": "green",
+        "imageurl": "assets/images/acer.jpg"
+        }
+    ]
+
+}

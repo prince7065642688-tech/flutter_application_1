@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import 'home_page.dart';
-import 'loginpage.dart';
+import 'package:flutter_application_1/utlis/themes.dart';
+// import 'package:flutter_application_1/utlis/themes.dart';
+// import 'package:google_fonts/google_fonts.dart';
+import 'pages/home_page.dart';
+import 'pages/loginpage.dart';
 import 'utlis/routes.dart';
 
 void main() {
@@ -13,16 +16,17 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-    themeMode: ThemeMode.light,
-    darkTheme: ThemeData(
-      brightness: Brightness.dark
-    ),
+      themeMode: ThemeMode.light,
+      theme: MyTheme.lightTheme(context), // smjna imp hai yarrrrrrr
+      debugShowCheckedModeBanner: false,
+      initialRoute: MyRoutes.homeRoutes,
       routes: {
-        "/" : (context) => LoginPage(),
-        MyRoutes.homeRoutes : (context) => Homepage(),
-        MyRoutes.loginRoutes : (context) => LoginPage(),
+        "/": (context) => LoginPage(),
+        MyRoutes.homeRoutes: (context) => Homepage(),
+        MyRoutes.loginRoutes: (context) => LoginPage(),
+
+        // MyRoutes.drawer : (context) => drawer(),
       },
     );
   }
 }
-
