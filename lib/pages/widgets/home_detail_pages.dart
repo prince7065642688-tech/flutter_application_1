@@ -1,7 +1,4 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter_application_1/home-widgets/catalog_header.dart';
 import 'package:flutter_application_1/utlis/modals/catalogs.dart';
 import 'package:flutter_application_1/utlis/themes.dart';
 import 'package:velocity_x/velocity_x.dart';
@@ -13,6 +10,7 @@ class HomeDetailPages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.canvasColor,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
       ),
@@ -43,11 +41,14 @@ class HomeDetailPages extends StatelessWidget {
           ],
         ).py(45).px(20),
       ),
-      backgroundColor: MyTheme.creamColor,
+      // backgroundColor: MyTheme.creamColor,
       body: SafeArea(
+        
         bottom: false,
         child: Column(
+          
           children: [
+            backgroundColor(const Color.fromARGB(170, 26, 24, 24)),
             Hero(
               tag: catalog.name.toString(),
               child: Image.asset(catalog.imageurl),
@@ -59,6 +60,7 @@ class HomeDetailPages extends StatelessWidget {
                 height: 15.0,
 
                 child: Container(
+                  
                   color: const Color.fromARGB(255, 237, 237, 237),
                   width: context.screenWidth,
                   child: Column(

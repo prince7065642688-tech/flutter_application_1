@@ -17,8 +17,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      themeMode: ThemeMode.light,
-      theme: MyTheme.lightTheme(context), // smjna imp hai yarrrrrrr
+      themeMode: ThemeMode.system,
+      theme: MyTheme.lightTheme(), // smjna imp hai yarrrrrrr
       debugShowCheckedModeBanner: false,
       initialRoute: MyRoutes.homeRoutes,
       routes: {

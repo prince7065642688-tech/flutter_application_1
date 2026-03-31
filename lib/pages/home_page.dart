@@ -3,12 +3,9 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_application_1/utlis/themes.dart' show MyTheme;
 import 'package:velocity_x/velocity_x.dart';
-import 'package:flutter_application_1/utlis/themes.dart';
 import '/utlis/modals/catalogs.dart';
 import 'package:flutter_application_1/home-widgets/catalog_header.dart';
-import '/utlis/routes.dart';
 import '/utlis/routes.dart';
 import 'package:flutter_application_1/home-widgets/catalog_list.dart';
 class Homepage extends StatefulWidget {
@@ -41,13 +38,13 @@ class _HomepageState extends State<Homepage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        backgroundColor: context.cardColor,
       floatingActionButton: FloatingActionButton(
         onPressed: () => Navigator.pushNamed(context, MyRoutes.cartRoute),
-        backgroundColor: MyTheme.darkBlusihcolor,
+        backgroundColor: const Color.fromARGB(255, 20, 72, 204),
         child: Icon(CupertinoIcons.cart).iconColor(Colors.white),
         
       ),
-      backgroundColor: MyTheme.creamColor,
       body: SafeArea(
         child: Container(
           padding: Vx.m32,

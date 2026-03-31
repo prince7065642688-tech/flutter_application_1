@@ -59,6 +59,6 @@ class CatalogItems extends StatelessWidget {
          )
         ],
       ),
-    ).white.roundedLg.square(170).make().py16();
+    ).color(context.cardColor).roundedLg.square(170).make().py16();
   }
 }
