@@ -11,12 +11,12 @@ class MyTheme {
       // textTheme:Theme.of(context).textTheme ,
       iconTheme: IconThemeData(color: const Color.fromARGB(255, 14, 255, 22)),
     ),
-
   );
-  static ThemeData darkTheme(BuildContext context) => ThemeData( // 
-  // yo ke hai ?
-              brightness: Brightness.dark,
-
+  static ThemeData darkTheme(BuildContext context) => ThemeData(
+    //
+    // yo ke hai ?
+    brightness: Brightness.dark,
   );
-
+  static Color creamColor = Color(0xfff5f5f5);
+  static Color darkBlusihcolor = Color(0xff403b58);
 }

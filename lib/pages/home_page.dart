@@ -1,14 +1,16 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
-
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-import 'package:flutter_application_1/widgets/item_widgets.dart';
-
+import 'package:flutter_application_1/utlis/themes.dart' show MyTheme;
+import 'package:velocity_x/velocity_x.dart';
+import 'package:flutter_application_1/utlis/themes.dart';
 import '/utlis/modals/catalogs.dart';
-import '/widgets/drawer.dart';
-
+import 'package:flutter_application_1/home-widgets/catalog_header.dart';
+import '/utlis/routes.dart';
+import '/utlis/routes.dart';
+import 'package:flutter_application_1/home-widgets/catalog_list.dart';
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
 
@@ -39,67 +41,31 @@ class _HomepageState extends State<Homepage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          "Catalog App",
-          textAlign: TextAlign.center,
-          textScaler: TextScaler.linear(1.5),
-          style: TextStyle(
-            color: const Color.fromARGB(115, 0, 0, 0),
-            fontWeight: FontWeight.bold,
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => Navigator.pushNamed(context, MyRoutes.cartRoute),
+        backgroundColor: MyTheme.darkBlusihcolor,
+        child: Icon(CupertinoIcons.cart).iconColor(Colors.white),
+        
+      ),
+      backgroundColor: MyTheme.creamColor,
+      body: SafeArea(
+        child: Container(
+          padding: Vx.m32,
+
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CatalogHeader(),
+              if (ModalItems.items.isNotEmpty)
+                CatalogList().py(12).expand()
+              else
+                CircularProgressIndicator().centered().py16().expand()
+            ],
           ),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-
-        child: (ModalItems.items.isNotEmpty)
-            ? GridView.builder(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 17,
-                  crossAxisSpacing: 14
-                ),
-                itemBuilder: (context, index) {
-                  final item = ModalItems.items[index];
-                  return Card(
-                    clipBehavior: Clip.antiAlias,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                    child: GridTile(child: Image.asset(item.imageurl),
-                      header: Container(
-                        padding: EdgeInsets.all(13),
-                        decoration: BoxDecoration(
-                          color: const Color.fromARGB(255, 101, 17, 247),
-                        ),
-                        child: Text(item.name,style: TextStyle(color: const Color.fromARGB(137, 203, 202, 202)),)
-                        
-                        ),
-                        
-                      footer: Container(
-                        padding: EdgeInsets.all(13),
-                        decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 101, 17, 247),
-                        ),
-                        child: Text(
-                          item.desc,
-                          style: TextStyle(
-                            color: Colors.white,
-
-                          ),
-                           
-                        )
-                        
-                        ),
-                      
-                    )
-                    );
-                },
-                itemCount: ModalItems.items.length,
-              )
-            : Center(child: CircularProgressIndicator()),
-      ),
-
-      drawer: MyDrawer(),
     );
   }
 }
+
+
