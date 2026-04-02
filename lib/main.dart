@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/home-widgets/cart_page.dart';
+import 'package:flutter_application_1/pages/cart_page.dart';
 import 'package:flutter_application_1/utlis/themes.dart';
 import 'package:flutter_application_1/widgets/drawer.dart';
 // import 'package:flutter_application_1/utlis/themes.dart';

@@ -1,6 +1,14 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_application_1/utlis/modals/catalogs.dart';
 
 class CartModel {
+
+  static final catModel = CartModel._internal();
+
+  cartModel._internal();
+
+  factory ModalItems() => catModel;
+
   ModalItems _catalog;
 
   final List<int> _itemIds = [];
@@ -23,5 +31,4 @@ class CartModel {
   void remove(Item item) {
     _itemIds.add(item.id);
   }
-  
 }

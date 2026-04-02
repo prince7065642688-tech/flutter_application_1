@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/pages/widgets/cart.dart';
 
 class ModalItems {
+  static final catModel = ModalItems._internal();
+  ModalItems._internal();
+  factory ModalItems() => catModel;
   static List<Item> items = [];
 
   // get element by id==>

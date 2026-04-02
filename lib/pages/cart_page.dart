@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/pages/widgets/cart.dart';
+import 'package:flutter_application_1/utlis/modals/catalogs.dart';
 import 'package:flutter_application_1/utlis/themes.dart';
 import 'package:velocity_x/velocity_x.dart';
 
@@ -24,16 +26,21 @@ class _CartTotal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _cart = CartModel();
     return SizedBox(
       height: 200,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          "\$999".text.xl5.black.bold.make(),
+          "\$${_cart.totalPrice}".text.xl5.black.bold.make(),
           ElevatedButton(
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: "Buyin is Not supported  RightNow".text.bold.center.make().p32(),),
+                SnackBar(
+                  content: "Buyin is Not supported  RightNow".text.bold.center
+                      .make()
+                      .p32(),
+                ),
               );
             },
             style: ButtonStyle(
@@ -58,10 +65,11 @@ class _CartList extends StatefulWidget {
 
 class _CartListState extends State<_CartList> {
   // const _cartList({super.key});
+  final _cart = CartModel();
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      itemCount: 5,
+      itemCount: _cart.items.length,
 
       itemBuilder: (context, index) => ListTile(
         leading: Icon(Icons.done),
