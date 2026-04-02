@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:velocity_x/velocity_x.dart';
 
 class MyTheme {
-  static ThemeData lightTheme() => ThemeData(
+  static ThemeData lightTheme(BuildContext context) => ThemeData(
         primarySwatch: Colors.deepPurple,
         canvasColor: const Color.fromARGB(255, 24, 30, 40),
         cardColor: Colors.black,
@@ -13,17 +14,20 @@ class MyTheme {
         ),
       );
 
-  static ThemeData darkTheme() => ThemeData(
+  static ThemeData darkTheme(BuildContext context) => ThemeData(
         brightness: Brightness.dark,
         primarySwatch: Colors.deepPurple,
         canvasColor: darkCreamColor,
         cardColor: darkCreamColor,
+        // textTheme: 
+        // Theme.of(context).textTheme.copyWith(headline6: context.textTheme.headline6.copyWith(Color: Colors.white)),
         appBarTheme: const AppBarTheme(
           backgroundColor: Colors.black,
           elevation: 0.0,
           iconTheme: IconThemeData(
             color: Color.fromARGB(255, 14, 255, 22),
           ),
+
         ),
       );
 

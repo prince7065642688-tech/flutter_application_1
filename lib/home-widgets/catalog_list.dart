@@ -12,6 +12,7 @@ class CatalogList extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.builder(
       shrinkWrap: true,
+      itemCount: ModalItems.items.length,
       itemBuilder: (context, index) {
         final catalog = ModalItems.items[index];
         return InkWell(
@@ -24,7 +25,7 @@ class CatalogList extends StatelessWidget {
           child: CatalogItems(catalog: catalog),
           );
       },
-      itemCount: ModalItems.items.length,
+      
     );
   }
 }

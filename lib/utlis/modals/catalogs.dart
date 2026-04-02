@@ -1,5 +1,14 @@
+import 'package:flutter/material.dart';
+
 class ModalItems {
   static List<Item> items = [];
+
+  // get element by id==>
+  Item getById(int id) => items.firstWhere((element) => element.id == id);
+
+  // get element by position
+
+  Item getByPosition(int pos) => items[pos];
 }
 
 class Item {

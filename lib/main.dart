@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/pages/cart_page.dart';
 import 'package:flutter_application_1/utlis/themes.dart';
+import 'package:flutter_application_1/widgets/drawer.dart';
 // import 'package:flutter_application_1/utlis/themes.dart';
 // import 'package:google_fonts/google_fonts.dart';
 import 'pages/home_page.dart';
@@ -18,7 +19,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       themeMode: ThemeMode.system,
-      theme: MyTheme.lightTheme(), // smjna imp hai yarrrrrrr
+      theme: MyTheme.lightTheme(context), // smjna imp hai yarrrrrrr
       debugShowCheckedModeBanner: false,
       initialRoute: MyRoutes.homeRoutes,
       routes: {
@@ -26,7 +27,7 @@ class MyApp extends StatelessWidget {
         MyRoutes.homeRoutes: (context) => Homepage(),
         MyRoutes.loginRoutes: (context) => LoginPage(),
         MyRoutes.cartRoute: (context) => CartPage(),
-        // MyRoutes.drawer : (context) => drawer(),
+        MyRoutes.drawer : (context) => MyDrawer(),
       },
     );
   }

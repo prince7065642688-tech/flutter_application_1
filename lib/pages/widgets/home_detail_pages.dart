@@ -23,7 +23,8 @@ class HomeDetailPages extends StatelessWidget {
             "\$${catalog.price}".text.bold.xl3.black.make(),
             ElevatedButton(
               onPressed: () {
-                print("The item ${catalog.name} is tapped....");
+                // print("The item ${catalog.name} is tapped....");
+                
               },
               style: ButtonStyle(
                 backgroundColor: WidgetStatePropertyAll(
